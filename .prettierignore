@@ -1,0 +1,75 @@
+# 依赖文件
+node_modules/
+**/node_modules/
+
+# 构建输出
+dist/
+build/
+**/dist/
+**/build/
+
+# 缓存文件
+.cache/
+**/.cache/
+
+# 日志文件
+*.log
+**/*.log
+
+# 压缩文件
+*.min.js
+*.min.css
+**/*.min.js
+**/*.min.css
+
+# 第三方库
+**/public/fingerprint2.min.js
+**/public/jweixin-1.3.2.js
+**/public/sensorsdata.min.js
+**/assets/js/*.js
+
+# 自动生成的文件
+components.d.ts
+**/components.d.ts
+
+# 配置文件（某些不需要格式化）
+pnpm-lock.yaml
+package-lock.json
+**/package-lock.json
+
+# 图片和字体文件
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.svg
+*.ico
+*.otf
+*.ttf
+*.woff
+*.woff2
+
+# Lerna 配置
+lerna.json
+
+# 临时文件
+*.tmp
+**/*.tmp
+
+# CSS 重置文件
+**/reset.css
+
+# 环境配置文件
+.env
+.env.local
+.env.development
+.env.production
+
+# IDE 配置
+.idea/
+*.swp
+*.swo
+
+# 版本控制
+.git/
+.gitignore

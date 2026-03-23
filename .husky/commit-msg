@@ -1,0 +1,2 @@
+# 可选：添加提交信息格式检查
+# npx --no -- commitlint --edit $1
