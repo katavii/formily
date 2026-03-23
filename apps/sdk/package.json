@@ -1,6 +1,6 @@
 {
   "name": "@ykd/formily",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "description": "低代码表单配置平台组件库",
   "type": "module",
   "exports": {
@@ -53,6 +53,6 @@
   },
   "publishConfig": {
     "access": "public",
-    "registry": "https://registry.npmjs.org/"
+    "registry": "http://dev-fe-plat.juhuiwangluokeji.com:6379/"
   }
 }
