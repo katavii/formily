@@ -1,0 +1,23 @@
+{
+  "name": "@ykd/example",
+  "version": "0.0.1",
+  "private": true,
+  "description": "YFormily 组件展示示例（仅 dev 预览）",
+  "type": "module",
+  "scripts": {
+    "dev": "vite"
+  },
+  "dependencies": {
+    "@ykd/formily": "workspace:*",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.45",
+    "@types/react-dom": "^18.2.18",
+    "@vitejs/plugin-react": "^5.1.4",
+    "typescript": "^5.2.2",
+    "vite": "^7.3.1",
+    "vite-plugin-svgr": "^4.5.0"
+  }
+}

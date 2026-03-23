@@ -9,7 +9,7 @@ import tseslint from 'typescript-eslint';
 import js from '@eslint/js';
 
 export default tseslint.config(
-  { ignores: ['dist'] },
+  { ignores: ['dist', '**/dist', 'apps/*/dist'] },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended, prettier],
     files: ['**/*.{ts,tsx}'],
@@ -20,7 +20,12 @@ export default tseslint.config(
         ...globals.es2020,
       },
       parserOptions: {
-        project: ['./tsconfig.json', './tsconfig.node.json'],
+        project: [
+          './tsconfig.json',
+          './tsconfig.node.json',
+          './apps/sdk/tsconfig.json',
+          './apps/example/tsconfig.json',
+        ],
         ecmaFeatures: {
           jsx: true,
         },

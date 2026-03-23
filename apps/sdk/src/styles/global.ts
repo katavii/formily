@@ -76,7 +76,7 @@ export const globalStyles = css`
     overflow: hidden;
     font-family: ${THEME_TOKENS.fontFamily};
     font-size: ${THEME_TOKENS.fontSize}px;
-    line-height: 1.6;
+    line-height: 1.5;
     color: ${THEME_TOKENS.colorText};
     background: ${THEME_TOKENS.colorBgLayout};
     -webkit-font-smoothing: antialiased;

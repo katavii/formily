@@ -1,0 +1,15 @@
+# dist 内排除规则见 package.json 的 files（如 !dist/**/*.map）。
+# 以下用于防止放宽 files 时误发工程文件，并忽略常见本地垃圾文件。
+
+**/*.map
+*.tsbuildinfo
+.DS_Store
+*.log
+.env
+.env.*
+
+src/
+vite.config.ts
+tsconfig.json
+tsconfig.lib.json
+.release-it.json
