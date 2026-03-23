@@ -1,16 +1,25 @@
 {
   "$schema": "https://unpkg.com/release-it/schema/release-it-schema.json",
+  "gitlab": {
+    "release": false,
+    "assets": ["dist/**/*"],
+    "origin": "git@git.juhuiwangluokeji.com:ykd-fe-plat/y-formily.git",
+    "skipChecks": true
+  },
   "git": {
-    "commitMessage": "chore(release): @ykd/formily v${version}",
+    "commit": true,
     "tag": false,
-    "requireCleanWorkingDir": true
+    "push": true,
+    "requireCleanWorkingDir": false,
+    "commitMessage": "chore: release v${version}",
+    "tagName": "v${version}"
   },
   "github": {
     "release": false
   },
   "npm": {
     "publish": true,
-    "publishPackageManager": "pnpm"
+    "registry": "http://dev-fe-plat.juhuiwangluokeji.com:6379/"
   },
   "hooks": {
     "before:npm:publish": "pnpm run build-lib"
