@@ -22,6 +22,7 @@
     "registry": "http://dev-fe-plat.juhuiwangluokeji.com:6379/"
   },
   "hooks": {
-    "before:npm:publish": "pnpm run build-lib"
+    "before:init": "pnpm run build-lib",
+    "after:bump": "git add ."
   }
 }
