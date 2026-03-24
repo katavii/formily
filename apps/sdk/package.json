@@ -28,11 +28,8 @@
     "@ant-design/pro-components": "^2.8.10",
     "@emotion/css": "^11.13.5",
     "@emotion/react": "^11.14.0",
-    "antd": "^5.12.8",
-    "react": "^18.2.0",
     "react-dnd": "^16.0.1",
     "react-dnd-html5-backend": "^16.0.1",
-    "react-dom": "^18.2.0",
     "uuid": "^9.0.1",
     "zustand": "^4.4.7"
   },
@@ -48,8 +45,9 @@
     "vite-plugin-svgr": "^4.5.0"
   },
   "peerDependencies": {
-    "react": ">=18.0.0",
-    "react-dom": ">=18.0.0"
+    "antd": ">=4.0.0 <6.0.0",
+    "react": ">=17.0.0",
+    "react-dom": ">=17.0.0"
   },
   "publishConfig": {
     "access": "public",
