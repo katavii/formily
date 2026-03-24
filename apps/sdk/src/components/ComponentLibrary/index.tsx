@@ -44,7 +44,7 @@ const DraggableComponent: React.FC<DraggableComponentProps> = ({ config }) => {
           display: 'flex',
           flexDirection: 'row',
           alignItems: 'center',
-          padding: '0 10px 0 8px',
+          padding: '0 10px 0 12px',
           height: '34px',
           borderBottom: `1px solid ${token.colorBorderSecondary}`,
           cursor: 'grab',
@@ -236,7 +236,7 @@ export const ComponentLibrary: React.FC = () => {
       >
         <Collapse css={{ background: 'transparent', border: 'none' }}>
           {Object.entries(filteredCategories).map(([key, { category, items }]) => (
-            <Panel header={category.label} key={key} defaultExpanded>
+            <Panel header={category.label} key={key} defaultExpanded={key === 'form'}>
               <div css={{ display: 'flex', flexDirection: 'column' }}>
                 {items.map((config) => (
                   <DraggableComponent key={config.type} config={config} />

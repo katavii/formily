@@ -34,7 +34,7 @@ export const CollapsePanel: React.FC<CollapsePanelProps> = ({
     >
       <div
         css={{
-          padding: '6px 10px',
+          padding: '6px 12px',
           fontSize: '12px',
           fontWeight: 500,
           color: token.colorTextSecondary,
@@ -119,15 +119,19 @@ export const CollapseItem: React.FC<CollapseItemProps> = ({
   );
 };
 
-export const Collapse: React.FC<CollapseProps> = ({ children, activeKey = [], className = '' }) => {
+export const Collapse: React.FC<CollapseProps> = ({ children, activeKey, className = '' }) => {
   return (
     <div css={{ background: 'transparent', border: 'none' }} className={className}>
       {React.Children.map(children, (child) => {
         if (React.isValidElement<CollapseItemProps>(child)) {
-          const isExpanded = activeKey.includes(child.key as string);
+          const keyStr = String(child.key ?? '');
+          const expanded =
+            activeKey !== undefined
+              ? activeKey.includes(keyStr)
+              : (child.props.defaultExpanded ?? false);
           return React.cloneElement(child, {
             ...child.props,
-            defaultExpanded: isExpanded,
+            defaultExpanded: expanded,
           });
         }
         return child;
