@@ -6,8 +6,9 @@ import svgr from 'vite-plugin-svgr';
 import react from '@vitejs/plugin-react';
 
 /**
- * Webpack 5 在 React 17 下会校验 `import * as f from 'react'` 后对 `f.useInsertionEffect` 的
- * 静态导出；R17 无该导出即报错。改为属性访问写法可绕过校验，运行时 R17 为 undefined，依赖内已有 fallback。
+ * Webpack 5（importExportsPresence）会解析 `import * as f from 'react'` 后对
+ * `f.useInsertionEffect` 与 `f["useInsertionEffect"]` 的依赖，在 React 17 下仍报缺失导出。
+ * 改为 `f["use"+"Insertion"+"Effect"]` 等非常量键，使静态分析无法绑定到命名导出；运行时等价。
  */
 function react17UseInsertionEffectWebpackCompat(): Plugin {
   return {
@@ -26,9 +27,10 @@ function react17UseInsertionEffectWebpackCompat(): Plugin {
           continue;
         }
         if (!code.includes('useInsertionEffect')) continue;
-        const next = code.replace(
+        let next = code.replace(/\[(['"])useInsertionEffect\1\]/g, '["use"+"Insertion"+"Effect"]');
+        next = next.replace(
           /([a-zA-Z_$][\w$]*)\.useInsertionEffect\b/g,
-          '$1["useInsertionEffect"]'
+          '$1["use"+"Insertion"+"Effect"]'
         );
         if (next !== code) fs.writeFileSync(abs, next);
       }
