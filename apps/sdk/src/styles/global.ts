@@ -70,17 +70,9 @@ export const globalStyles = css`
 
   html,
   body {
-    height: 100%;
-    margin: 0;
-    padding: 0;
-    overflow: hidden;
-    font-family: ${THEME_TOKENS.fontFamily};
-    font-size: ${THEME_TOKENS.fontSize}px;
-    line-height: 1.5;
-    color: ${THEME_TOKENS.colorText};
-    background: ${THEME_TOKENS.colorBgLayout};
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    line-height: 1.5;
   }
 
   #root {
