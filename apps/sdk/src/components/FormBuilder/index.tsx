@@ -1,4 +1,4 @@
-import { Button, Layout, message, Space, theme } from 'antd';
+import { Button, Layout, message, Popconfirm, Space, theme } from 'antd';
 import type { Store } from 'antd/es/form/interface';
 import React from 'react';
 import { DndProvider } from 'react-dnd';
@@ -12,24 +12,38 @@ import { useFormStore } from '@/stores/formStore';
 import { ClearOutlined, CodeOutlined, EyeOutlined, SaveOutlined } from '@ant-design/icons';
 
 import { Canvas } from './Canvas';
-import { BUTTON_TEXTS, LAYOUT_SIZES, MESSAGE_TEXTS, TITLES } from './constants';
+import { BUTTON_TEXTS, CONFIRM_TEXTS, LAYOUT_SIZES, MESSAGE_TEXTS, TITLES } from './constants';
 
 const { Sider, Content, Header } = Layout;
 
 interface FormBuilderProps {
-  onSave?: (config: Store) => void;
+  onSave?: (config: Store) => void | Promise<unknown>;
+}
+
+function isThenable(value: unknown): value is PromiseLike<unknown> {
+  return (
+    value !== null &&
+    typeof value === 'object' &&
+    typeof (value as PromiseLike<unknown>).then === 'function'
+  );
 }
 
 export const FormBuilder: React.FC<FormBuilderProps> = ({ onSave }) => {
   const { token } = theme.useToken();
   const { formConfig, clearForm } = useFormStore();
   const [previewVisible, setPreviewVisible] = React.useState(false);
+  const [saveLoading, setSaveLoading] = React.useState(false);
 
   const handleSave = () => {
-    onSave?.(formConfig);
+    if (!onSave) return;
+    const result = onSave(formConfig);
+    if (isThenable(result)) {
+      setSaveLoading(true);
+      Promise.resolve(result).finally(() => setSaveLoading(false));
+    }
   };
 
-  const handleClear = () => {
+  const handleClearConfirm = () => {
     clearForm();
     message.success(MESSAGE_TEXTS.FORM_CLEARED);
   };
@@ -153,6 +167,7 @@ export const FormBuilder: React.FC<FormBuilderProps> = ({ onSave }) => {
               <Button
                 type='primary'
                 icon={<SaveOutlined />}
+                loading={saveLoading}
                 onClick={handleSave}
                 css={{
                   height: '30px',
@@ -167,27 +182,42 @@ export const FormBuilder: React.FC<FormBuilderProps> = ({ onSave }) => {
               >
                 {BUTTON_TEXTS.SAVE_CONFIG}
               </Button>
-              <Button
-                type='text'
-                icon={<ClearOutlined />}
-                onClick={handleClear}
-                css={{
-                  height: '30px',
-                  padding: '0 10px',
-                  borderRadius: `${token.borderRadius}px`,
-                  fontSize: '12px',
-                  color: token.colorTextTertiary,
-                  border: `1px solid transparent`,
-                  transition: 'all 0.15s ease',
-                  '&:hover': {
-                    color: token.colorError,
-                    background: 'rgba(220, 38, 38, 0.05)',
-                    border: `1px solid rgba(220, 38, 38, 0.2)`,
+              <Popconfirm
+                title={CONFIRM_TEXTS.CLEAR_TITLE}
+                description={CONFIRM_TEXTS.CLEAR_CONTENT}
+                okText={CONFIRM_TEXTS.OK}
+                cancelText={CONFIRM_TEXTS.CANCEL}
+                okButtonProps={{ danger: true }}
+                placement='bottomRight'
+                onConfirm={handleClearConfirm}
+                styles={{
+                  body: {
+                    boxShadow: `0 6px 16px 0 rgba(15, 23, 42, 0.08), 0 3px 6px -4px rgba(15, 23, 42, 0.12), 0 9px 28px 8px rgba(15, 23, 42, 0.05)`,
+                    borderRadius: token.borderRadiusLG,
                   },
                 }}
               >
-                {BUTTON_TEXTS.CLEAR}
-              </Button>
+                <Button
+                  type='text'
+                  icon={<ClearOutlined />}
+                  css={{
+                    height: '30px',
+                    padding: '0 10px',
+                    borderRadius: `${token.borderRadius}px`,
+                    fontSize: '12px',
+                    color: token.colorTextTertiary,
+                    border: `1px solid transparent`,
+                    transition: 'all 0.15s ease',
+                    '&:hover': {
+                      color: token.colorError,
+                      background: 'rgba(220, 38, 38, 0.05)',
+                      border: `1px solid rgba(220, 38, 38, 0.2)`,
+                    },
+                  }}
+                >
+                  {BUTTON_TEXTS.CLEAR}
+                </Button>
+              </Popconfirm>
             </div>
           </div>
         </Header>

@@ -15,8 +15,12 @@ const App: React.FC = () => {
     >
       <FormilyProvider>
         <FormilyBuilder
-          onSave={(v: unknown) => {
-            console.log(v);
+          onSave={async () => {
+            await new Promise((resolve) => {
+              setTimeout(() => {
+                resolve(true);
+              }, 3000);
+            });
           }}
         />
       </FormilyProvider>

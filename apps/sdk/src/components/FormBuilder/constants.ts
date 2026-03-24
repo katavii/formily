@@ -6,6 +6,14 @@ export const BUTTON_TEXTS = {
   CLEAR: '清空',
 };
 
+// 二次确认文案
+export const CONFIRM_TEXTS = {
+  CLEAR_TITLE: '确认清空',
+  CLEAR_CONTENT: '清空后将无法恢复当前表单设计，是否继续？',
+  OK: '确定',
+  CANCEL: '取消',
+};
+
 // 消息文本常量
 export const MESSAGE_TEXTS = {
   CONFIG_COPIED: '表单配置已复制到剪贴板',

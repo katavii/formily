@@ -3,7 +3,7 @@ import { ComponentType } from '@/types';
 // 抽屉配置常量
 export const DRAWER_CONFIG = {
   TITLE: '表单预览',
-  WIDTH: 1400,
+  WIDTH: 1300,
 };
 
 // 按钮文本常量

@@ -16,7 +16,7 @@ export const THEME_TOKENS = {
   // 背景色 - 亮色层次
   colorBgContainer: '#ffffff',
   colorBgLayout: '#f8fafc',
-  colorBgElevated: '#f1f5f9',
+  colorBgElevated: '#ffffff',
 
   // 文本色 - 高对比
   colorText: '#0f172a',
