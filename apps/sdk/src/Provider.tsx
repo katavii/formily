@@ -2,7 +2,7 @@ import { ConfigProvider } from 'antd';
 import zhCN from 'antd/locale/zh_CN';
 import { type FC, type PropsWithChildren } from 'react';
 
-import { THEME_COMPONENTS, THEME_TOKENS } from './theme';
+import { ANTD_ICON_PREFIX_CLS, ANTD_PREFIX_CLS, THEME_COMPONENTS, THEME_TOKENS } from './theme';
 
 import 'antd/dist/reset.css';
 
@@ -16,6 +16,8 @@ const Provider: FC<PropsWithChildren> = ({ children }) => {
       <Global styles={globalStyles} />
       <ConfigProvider
         locale={zhCN}
+        prefixCls={ANTD_PREFIX_CLS}
+        iconPrefixCls={ANTD_ICON_PREFIX_CLS}
         theme={{
           token: {
             ...THEME_TOKENS,

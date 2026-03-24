@@ -1,4 +1,5 @@
 import { Button, Layout, message, Space, theme } from 'antd';
+import type { Store } from 'antd/es/form/interface';
 import React from 'react';
 import { DndProvider } from 'react-dnd';
 import { HTML5Backend } from 'react-dnd-html5-backend';
@@ -15,22 +16,17 @@ import { BUTTON_TEXTS, LAYOUT_SIZES, MESSAGE_TEXTS, TITLES } from './constants';
 
 const { Sider, Content, Header } = Layout;
 
-export const FormBuilder: React.FC = () => {
+interface FormBuilderProps {
+  onSave?: (config: Store) => void;
+}
+
+export const FormBuilder: React.FC<FormBuilderProps> = ({ onSave }) => {
   const { token } = theme.useToken();
   const { formConfig, clearForm } = useFormStore();
   const [previewVisible, setPreviewVisible] = React.useState(false);
 
   const handleSave = () => {
-    const config = JSON.stringify(formConfig, null, 2);
-    console.log('表单配置:', config);
-    navigator.clipboard
-      .writeText(config)
-      .then(() => {
-        message.success(MESSAGE_TEXTS.CONFIG_COPIED);
-      })
-      .catch(() => {
-        message.error(MESSAGE_TEXTS.COPY_FAILED);
-      });
+    onSave?.(formConfig);
   };
 
   const handleClear = () => {
@@ -47,7 +43,7 @@ export const FormBuilder: React.FC = () => {
   return (
     <DndProvider backend={HTML5Backend}>
       <Layout
-        css={{ height: '100vh' }}
+        css={{ height: '100%' }}
         style={{
           background: token.colorBgLayout,
           fontFamily: token.fontFamily,
@@ -198,7 +194,7 @@ export const FormBuilder: React.FC = () => {
 
         <Layout
           css={{
-            height: 'calc(100vh - 48px)',
+            flex: 1,
             position: 'relative',
             '&::before': {
               content: '""',

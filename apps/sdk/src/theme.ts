@@ -53,6 +53,15 @@ export const THEME_TOKENS = {
   boxShadowTertiary: 'none',
 } as const;
 
+/** antd 根类名前缀（不含 `.`），需与 Provider 中 ConfigProvider 一致，避免宿主页面 `.ant-*` 覆盖 */
+export const ANTD_PREFIX_CLS = 'y-formily-ant';
+
+/** antd 图标类名前缀 */
+export const ANTD_ICON_PREFIX_CLS = 'y-formily-anticon';
+
+/** 生成 antd 子节点选择器，如 `antdCls('input')` → `.y-formily-ant-input` */
+export const antdCls = (part: string) => `.${ANTD_PREFIX_CLS}-${part}`;
+
 // 主题组件配置常量
 export const THEME_COMPONENTS = {
   Layout: {

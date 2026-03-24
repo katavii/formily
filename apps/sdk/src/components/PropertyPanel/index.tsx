@@ -13,6 +13,7 @@ import React from 'react';
 
 import { COMPONENT_CONFIGS as componentConfigs } from '@/components/ComponentLibrary/constants';
 import { useFormStore } from '@/stores/formStore';
+import { antdCls } from '@/theme';
 import { ComponentType, type ConfigField, type SelectOption } from '@/types';
 import { DeleteOutlined, PlusOutlined } from '@ant-design/icons';
 
@@ -271,7 +272,7 @@ export const PropertyPanel: React.FC = () => {
                 background: token.colorBgContainer,
                 transition: 'border-color 0.15s',
                 '&:hover': { borderColor: token.colorPrimary },
-                '.ant-input': {
+                [antdCls('input')]: {
                   fontSize: '12px',
                   height: '24px',
                   padding: '0 6px',
@@ -350,6 +351,13 @@ export const PropertyPanel: React.FC = () => {
     marginBottom: '4px',
   };
 
+  const propertyPanelControlSelectors = [
+    antdCls('input'),
+    antdCls('input-number'),
+    antdCls('select-selector'),
+    antdCls('picker'),
+  ].join(', ');
+
   const scrollBodyCss = {
     flex: 1,
     overflowY: 'auto' as const,
@@ -360,7 +368,7 @@ export const PropertyPanel: React.FC = () => {
     '&::-webkit-scrollbar-thumb:hover': { background: token.colorTextTertiary },
     '.property-panel-form': {
       marginBottom: '10px',
-      '.ant-form-item-label': {
+      [antdCls('form-item-label')]: {
         paddingBottom: '3px',
         '> label': {
           fontSize: '11px',
@@ -369,7 +377,7 @@ export const PropertyPanel: React.FC = () => {
           height: 'auto',
         },
       },
-      '.ant-input, .ant-input-number, .ant-select-selector, .ant-picker': {
+      [propertyPanelControlSelectors]: {
         fontSize: '12px',
         borderRadius: `${token.borderRadius}px`,
         border: `1px solid ${token.colorBorder}`,

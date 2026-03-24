@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { useDrag } from 'react-dnd';
 
 import { Collapse, Panel } from '@/components/CollapsePanel';
+import { antdCls } from '@/theme';
 import type { ComponentConfig } from '@/types';
 import { SearchOutlined } from '@ant-design/icons';
 
@@ -210,7 +211,7 @@ export const ComponentLibrary: React.FC = () => {
                 borderColor: token.colorPrimary,
                 background: token.colorBgContainer,
               },
-              '.ant-input': {
+              [antdCls('input')]: {
                 background: 'transparent',
                 fontSize: '12px',
                 color: token.colorText,
@@ -226,6 +227,7 @@ export const ComponentLibrary: React.FC = () => {
           flex: 1,
           overflowY: 'auto',
           overflowX: 'hidden',
+          paddingBottom: 24,
           '&::-webkit-scrollbar': { width: '3px' },
           '&::-webkit-scrollbar-track': { background: 'transparent' },
           '&::-webkit-scrollbar-thumb': { background: token.colorBorder },
