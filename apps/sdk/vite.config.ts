@@ -39,18 +39,6 @@ export default defineConfig({
       formats: ['es', 'cjs'],
       fileName: (format) => (format === 'es' ? 'index.js' : 'index.cjs'),
     },
-
-    rollupOptions: {
-      // react / react-dom 由宿主提供；react/jsx-runtime 打入包内，避免宿主在旧构建链
-      // （如未正确解析 package exports 的 Webpack 4）下出现 Cannot find module 'react/jsx-runtime'
-      external: ['react', 'react-dom'],
-      output: {
-        globals: {
-          react: 'React',
-          'react-dom': 'ReactDOM',
-        },
-      },
-    },
   },
 
   css: {
