@@ -1,6 +1,6 @@
 {
   "name": "@ykd/formily",
-  "version": "0.0.5",
+  "version": "0.0.4",
   "description": "低代码表单配置平台组件库",
   "type": "module",
   "exports": {
@@ -29,10 +29,8 @@
     "@emotion/css": "^11.13.5",
     "@emotion/react": "^11.14.0",
     "antd": "^5.27.4",
-    "react": "^18.3.1",
     "react-dnd": "^16.0.1",
     "react-dnd-html5-backend": "^16.0.1",
-    "react-dom": "^18.3.1",
     "uuid": "^9.0.1",
     "zustand": "^4.4.7"
   },
@@ -46,6 +44,10 @@
     "typescript": "^5.2.2",
     "vite": "^7.3.1",
     "vite-plugin-svgr": "^4.5.0"
+  },
+  "peerDependencies": {
+    "react": ">=17.0.0",
+    "react-dom": ">=17.0.0"
   },
   "publishConfig": {
     "access": "public",
