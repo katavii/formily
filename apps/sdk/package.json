@@ -1,6 +1,6 @@
 {
   "name": "@ykd/formily",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "低代码表单配置平台组件库",
   "type": "module",
   "exports": {
