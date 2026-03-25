@@ -1,3 +1,4 @@
+import { Form, Space } from 'antd';
 import type { Store } from 'antd/es/form/interface';
 import React from 'react';
 
@@ -15,6 +16,7 @@ export const ProFormRenderer: React.FC<ProFormRendererProps> = ({
   formConfig,
   onFinish,
   disabled = false,
+  submitter: submitterFromProps,
   ...restProps
 }) => {
   const renderComponents = (components: FormComponent[]) => {
@@ -23,14 +25,41 @@ export const ProFormRenderer: React.FC<ProFormRendererProps> = ({
     ));
   };
 
+  const labelSpan = formConfig.labelCol;
+  const wrapperSpan = formConfig.wrapperCol;
+  const submitterSpaceSize =
+    formConfig.size === 'small' ? 'small' : formConfig.size === 'large' ? 'large' : 'middle';
+
+  const alignedSubmitter: ProFormProps['submitter'] =
+    formConfig.layout === 'horizontal' && labelSpan !== undefined
+      ? {
+          render: (_, doms) => (
+            <Form.Item
+              wrapperCol={{
+                offset: labelSpan,
+                span: wrapperSpan !== undefined ? wrapperSpan : 24 - labelSpan,
+              }}
+              style={{ marginBottom: 0 }}
+            >
+              <Space size={submitterSpaceSize} wrap>
+                {doms}
+              </Space>
+            </Form.Item>
+          ),
+        }
+      : undefined;
+
+  const submitter = submitterFromProps !== undefined ? submitterFromProps : alignedSubmitter;
+
   return (
     <ProForm
       layout={formConfig.layout}
       labelAlign={formConfig.labelAlign}
       size={formConfig.size}
-      labelCol={formConfig.labelCol !== undefined ? { span: formConfig.labelCol } : undefined}
-      wrapperCol={formConfig.wrapperCol !== undefined ? { span: formConfig.wrapperCol } : undefined}
+      labelCol={labelSpan !== undefined ? { span: labelSpan } : undefined}
+      wrapperCol={wrapperSpan !== undefined ? { span: wrapperSpan } : undefined}
       onFinish={onFinish}
+      submitter={submitter}
       {...restProps}
     >
       {renderComponents(formConfig.components)}

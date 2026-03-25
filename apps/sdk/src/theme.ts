@@ -47,10 +47,11 @@ export const THEME_TOKENS = {
   /** Form item 与 ProFormList action 的下边距，保持统一 */
   itemMarginBottom: 10,
 
-  // 阴影 - 扁平风格无阴影
-  boxShadow: 'none',
-  boxShadowSecondary: 'none',
-  boxShadowTertiary: 'none',
+  // 阴影 - 轻量层次，低透明度与 slate 色相，避免厚重感
+  boxShadow: '0 1px 2px -1px rgba(15, 23, 42, 0.06), 0 2px 4px -1px rgba(15, 23, 42, 0.04)',
+  boxShadowSecondary:
+    '0 4px 6px -2px rgba(15, 23, 42, 0.05), 0 10px 15px -3px rgba(15, 23, 42, 0.06)',
+  boxShadowTertiary: '0 1px 2px 0 rgba(15, 23, 42, 0.04)',
 } as const;
 
 /** antd 根类名前缀（不含 `.`），需与 Provider 中 ConfigProvider 一致，避免宿主页面 `.ant-*` 覆盖 */
