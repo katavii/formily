@@ -1,6 +1,6 @@
 import { Button, Layout, message, Popconfirm, Space, theme } from 'antd';
 import type { Store } from 'antd/es/form/interface';
-import React from 'react';
+import React, { useLayoutEffect, useMemo } from 'react';
 import { DndProvider } from 'react-dnd';
 import { HTML5Backend } from 'react-dnd-html5-backend';
 
@@ -8,7 +8,9 @@ import Logo from '@/assets/logo.svg?react';
 import { ComponentLibrary } from '@/components/ComponentLibrary';
 import { Preview } from '@/components/Preview';
 import { PropertyPanel } from '@/components/PropertyPanel';
+import { DEFAULT_FORM_CONFIG } from '@/stores/constants';
 import { useFormStore } from '@/stores/formStore';
+import type { FormConfig } from '@/types';
 import { ClearOutlined, CodeOutlined, EyeOutlined, SaveOutlined } from '@ant-design/icons';
 
 import { Canvas } from './Canvas';
@@ -17,6 +19,8 @@ import { BUTTON_TEXTS, CONFIRM_TEXTS, LAYOUT_SIZES, MESSAGE_TEXTS, TITLES } from
 const { Sider, Content, Header } = Layout;
 
 interface FormBuilderProps {
+  /** 初始或外部同步的表单配置；与默认配置浅合并后写入 store */
+  formConfig?: Partial<FormConfig>;
   onSave?: (config: Store) => void | Promise<unknown>;
 }
 
@@ -28,11 +32,24 @@ function isThenable(value: unknown): value is PromiseLike<unknown> {
   );
 }
 
-export const FormBuilder: React.FC<FormBuilderProps> = ({ onSave }) => {
+export const FormBuilder: React.FC<FormBuilderProps> = ({ onSave, formConfig: formConfigProp }) => {
   const { token } = theme.useToken();
-  const { formConfig, clearForm } = useFormStore();
+  const { formConfig, clearForm, setFormConfig } = useFormStore();
   const [previewVisible, setPreviewVisible] = React.useState(false);
   const [saveLoading, setSaveLoading] = React.useState(false);
+
+  const formConfigSyncKey = useMemo(
+    () => (formConfigProp === undefined ? undefined : JSON.stringify(formConfigProp)),
+    [formConfigProp]
+  );
+
+  useLayoutEffect(() => {
+    if (formConfigSyncKey === undefined) return;
+    setFormConfig({
+      ...DEFAULT_FORM_CONFIG,
+      ...(JSON.parse(formConfigSyncKey) as Partial<FormConfig>),
+    });
+  }, [formConfigSyncKey, setFormConfig]);
 
   const handleSave = () => {
     if (!onSave) return;
