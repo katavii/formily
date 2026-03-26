@@ -86,7 +86,7 @@ export const FormBuilder: React.FC<FormBuilderProps> = ({ onSave, formConfig: fo
           style={{
             background: token.colorBgContainer,
             padding: `0 ${token.paddingLG}px`,
-            borderBottom: `1px solid ${token.colorBorder}`,
+            borderBottom: `1px solid ${token.colorBorderSecondary}`,
             boxShadow: 'none',
             height: '48px',
             lineHeight: '48px',
@@ -119,7 +119,7 @@ export const FormBuilder: React.FC<FormBuilderProps> = ({ onSave, formConfig: fo
                   color: token.colorTextTertiary,
                   fontWeight: 400,
                   paddingLeft: '8px',
-                  borderLeft: `1px solid ${token.colorBorder}`,
+                  borderLeft: `1px solid ${token.colorBorderSecondary}`,
                 }}
               >
                 v1.0
@@ -143,7 +143,7 @@ export const FormBuilder: React.FC<FormBuilderProps> = ({ onSave, formConfig: fo
                   '&:hover': {
                     color: token.colorText,
                     background: token.colorBgElevated,
-                    border: `1px solid ${token.colorBorder}`,
+                    border: `1px solid ${token.colorBorderSecondary}`,
                   },
                 }}
               >
@@ -164,7 +164,7 @@ export const FormBuilder: React.FC<FormBuilderProps> = ({ onSave, formConfig: fo
                   '&:hover': {
                     color: token.colorText,
                     background: token.colorBgElevated,
-                    border: `1px solid ${token.colorBorder}`,
+                    border: `1px solid ${token.colorBorderSecondary}`,
                   },
                 }}
               >
@@ -250,7 +250,7 @@ export const FormBuilder: React.FC<FormBuilderProps> = ({ onSave, formConfig: fo
               top: 0,
               bottom: 0,
               width: '1px',
-              background: token.colorBorder,
+              background: token.colorBorderSecondary,
               zIndex: 1,
             },
             '&::after': {
@@ -260,7 +260,7 @@ export const FormBuilder: React.FC<FormBuilderProps> = ({ onSave, formConfig: fo
               top: 0,
               bottom: 0,
               width: '1px',
-              background: token.colorBorder,
+              background: token.colorBorderSecondary,
               zIndex: 1,
             },
           }}

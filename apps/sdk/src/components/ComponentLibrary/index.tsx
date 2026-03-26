@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/ban-ts-comment */
 import { Input, theme } from 'antd';
 import React, { useState } from 'react';
 import { useDrag } from 'react-dnd';
@@ -46,7 +47,8 @@ const DraggableComponent: React.FC<DraggableComponentProps> = ({ config }) => {
           alignItems: 'center',
           padding: '0 10px 0 12px',
           height: '34px',
-          borderBottom: `1px solid ${token.colorBorderSecondary}`,
+          // @ts-expect-error
+          borderBottom: `1px solid ${token.colorBorderLight}`,
           cursor: 'grab',
           transition: 'background-color 0.15s ease',
           background: token.colorBgContainer,
@@ -158,7 +160,7 @@ export const ComponentLibrary: React.FC = () => {
       <div
         css={{
           flexShrink: 0,
-          borderBottom: `1px solid ${token.colorBorder}`,
+          borderBottom: `1px solid ${token.colorBorderSecondary}`,
         }}
       >
         <div

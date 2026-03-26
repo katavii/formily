@@ -336,34 +336,34 @@ export const COMPONENT_CONFIGS: ComponentConfig[] = [
     ],
   },
   // 展示组件
-  {
-    type: ComponentType.BUTTON,
-    label: '按钮',
-    icon: 'AppstoreOutlined',
-    category: 'general',
-    defaultProps: {
-      text: '按钮',
-      type: 'primary',
-      size: 'middle',
-    },
-    configSchema: [
-      { key: 'text', label: '按钮文本', type: 'input', defaultValue: '按钮' },
-      {
-        key: 'type',
-        label: '按钮类型',
-        type: 'select',
-        options: BUTTON_TYPE_OPTIONS,
-        defaultValue: 'primary',
-      },
-      {
-        key: 'size',
-        label: '尺寸',
-        type: 'select',
-        options: SIZE_OPTIONS,
-        defaultValue: 'middle',
-      },
-    ],
-  },
+  // {
+  //   type: ComponentType.BUTTON,
+  //   label: '按钮',
+  //   icon: 'AppstoreOutlined',
+  //   category: 'general',
+  //   defaultProps: {
+  //     text: '按钮',
+  //     type: 'primary',
+  //     size: 'middle',
+  //   },
+  //   configSchema: [
+  //     { key: 'text', label: '按钮文本', type: 'input', defaultValue: '按钮' },
+  //     {
+  //       key: 'type',
+  //       label: '按钮类型',
+  //       type: 'select',
+  //       options: BUTTON_TYPE_OPTIONS,
+  //       defaultValue: 'primary',
+  //     },
+  //     {
+  //       key: 'size',
+  //       label: '尺寸',
+  //       type: 'select',
+  //       options: SIZE_OPTIONS,
+  //       defaultValue: 'middle',
+  //     },
+  //   ],
+  // },
   {
     type: ComponentType.DIVIDER,
     label: '分割线',

@@ -27,7 +27,7 @@ export const Preview: React.FC<PreviewProps> = ({ visible, onClose, formConfig }
   const smallScrollbar = {
     '&::-webkit-scrollbar': { width: '3px', height: '3px' },
     '&::-webkit-scrollbar-track': { background: 'transparent' },
-    '&::-webkit-scrollbar-thumb': { background: token.colorBorder },
+    '&::-webkit-scrollbar-thumb': { background: token.colorBorderSecondary },
     '&::-webkit-scrollbar-thumb:hover': { background: token.colorTextTertiary },
   };
 
@@ -55,7 +55,7 @@ export const Preview: React.FC<PreviewProps> = ({ visible, onClose, formConfig }
         <div
           css={{
             background: token.colorBgContainer,
-            border: `1px solid ${token.colorBorder}`,
+            border: `1px solid ${token.colorBorderSecondary}`,
             padding: '20px',
           }}
         >
@@ -96,14 +96,14 @@ export const Preview: React.FC<PreviewProps> = ({ visible, onClose, formConfig }
           <div
             css={{
               marginTop: '12px',
-              border: `1px solid ${token.colorBorder}`,
+              border: `1px solid ${token.colorBorderSecondary}`,
               background: token.colorBgContainer,
             }}
           >
             <div
               css={{
                 padding: '8px 12px',
-                borderBottom: `1px solid ${token.colorBorder}`,
+                borderBottom: `1px solid ${token.colorBorderSecondary}`,
                 fontSize: '11px',
                 fontWeight: 600,
                 color: token.colorTextTertiary,

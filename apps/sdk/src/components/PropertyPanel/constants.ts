@@ -62,10 +62,11 @@ export const OPTION_CONFIGURABLE_COMPONENTS = [
   ComponentType.PRO_FORM_CHECKBOX,
 ];
 
-// 不显示必填配置的组件类型常量（如组合、布局容器等）
+// 不显示必填配置的组件类型常量（如组合、布局容器、开关等）
 export const NO_REQUIRED_CONFIG_COMPONENTS = [
   ComponentType.PRO_FORM_GROUP,
   ComponentType.PRO_FORM_LIST,
+  ComponentType.PRO_FORM_SWITCH,
   ComponentType.FLEX_CONTAINER,
   ComponentType.BUTTON,
   ComponentType.DIVIDER,

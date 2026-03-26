@@ -60,6 +60,9 @@ export const ProFormRenderer: React.FC<ProFormRendererProps> = ({
       wrapperCol={wrapperSpan !== undefined ? { span: wrapperSpan } : undefined}
       onFinish={onFinish}
       submitter={submitter}
+      onFieldsChange={(c) => {
+        console.log(c);
+      }}
       {...restProps}
     >
       {renderComponents(formConfig.components)}

@@ -10,8 +10,9 @@ export const THEME_TOKENS = {
 
   // 边框色 - 清晰细线
   borderRadius: 2,
-  colorBorder: '#e2e8f0',
-  colorBorderSecondary: '#f1f5f9',
+  colorBorder: '#cbd5e1',
+  colorBorderSecondary: '#e2e8f0',
+  colorBorderLight: '#f1f5f9',
 
   // 背景色 - 亮色层次
   colorBgContainer: '#ffffff',

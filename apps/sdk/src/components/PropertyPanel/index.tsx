@@ -347,7 +347,7 @@ export const PropertyPanel: React.FC = () => {
     letterSpacing: '0.07em',
     textTransform: 'uppercase' as const,
     padding: '10px 12px 6px',
-    borderBottom: `1px solid ${token.colorBorder}`,
+    borderBottom: `1px solid ${token.colorBorderSecondary}`,
     marginBottom: '4px',
   };
 
@@ -364,7 +364,7 @@ export const PropertyPanel: React.FC = () => {
     padding: '8px 12px',
     '&::-webkit-scrollbar': { width: '3px' },
     '&::-webkit-scrollbar-track': { background: 'transparent' },
-    '&::-webkit-scrollbar-thumb': { background: token.colorBorder },
+    '&::-webkit-scrollbar-thumb': { background: token.colorBorderSecondary },
     '&::-webkit-scrollbar-thumb:hover': { background: token.colorTextTertiary },
     '.property-panel-form': {
       marginBottom: '10px',
@@ -380,7 +380,7 @@ export const PropertyPanel: React.FC = () => {
       [propertyPanelControlSelectors]: {
         fontSize: '12px',
         borderRadius: `${token.borderRadius}px`,
-        border: `1px solid ${token.colorBorder}`,
+        border: `1px solid ${token.colorBorderSecondary}`,
         background: token.colorBgElevated,
         '&:hover': { borderColor: token.colorPrimary },
       },
@@ -396,7 +396,7 @@ export const PropertyPanel: React.FC = () => {
             display: 'flex',
             alignItems: 'center',
             padding: '0 12px',
-            borderBottom: `1px solid ${token.colorBorder}`,
+            borderBottom: `1px solid ${token.colorBorderSecondary}`,
             flexShrink: 0,
           }}
         >
@@ -506,7 +506,7 @@ export const PropertyPanel: React.FC = () => {
           alignItems: 'center',
           justifyContent: 'space-between',
           padding: '0 12px',
-          borderBottom: `1px solid ${token.colorBorder}`,
+          borderBottom: `1px solid ${token.colorBorderSecondary}`,
           flexShrink: 0,
         }}
       >

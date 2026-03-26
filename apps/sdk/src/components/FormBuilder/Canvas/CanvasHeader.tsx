@@ -16,7 +16,7 @@ const CanvasHeader: React.FC<CanvasHeaderProps> = ({ title }) => {
         justifyContent: 'space-between',
         height: '40px',
         background: token.colorBgContainer,
-        borderBottom: `1px solid ${token.colorBorder}`,
+        borderBottom: `1px solid ${token.colorBorderSecondary}`,
         padding: `0 12px`,
         flexShrink: 0,
       }}
@@ -41,7 +41,7 @@ const CanvasHeader: React.FC<CanvasHeaderProps> = ({ title }) => {
         </span>
         {title && (
           <>
-            <span css={{ color: token.colorBorder, fontSize: '12px' }}>/</span>
+            <span css={{ color: token.colorBorderSecondary, fontSize: '12px' }}>/</span>
             <span
               css={{
                 fontSize: '12px',

@@ -128,7 +128,7 @@ const DroppableComponentRenderer: React.FC<DroppableComponentRendererProps> = ({
     cursor: 'pointer',
     width: '22px',
     height: '22px',
-    border: `1px solid ${token.colorBorder}`,
+    border: `1px solid ${token.colorBorderSecondary}`,
     background: token.colorBgContainer,
     transition: 'all 0.15s ease',
     fontSize: '12px',

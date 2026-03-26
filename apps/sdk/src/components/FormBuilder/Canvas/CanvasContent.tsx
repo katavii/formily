@@ -57,7 +57,7 @@ const CanvasContent: React.FC<CanvasContentProps> = ({
         padding: '20px',
         '&::-webkit-scrollbar': { width: '3px', height: '3px' },
         '&::-webkit-scrollbar-track': { background: 'transparent' },
-        '&::-webkit-scrollbar-thumb': { background: token.colorBorder },
+        '&::-webkit-scrollbar-thumb': { background: token.colorBorderSecondary },
         '&::-webkit-scrollbar-thumb:hover': { background: token.colorTextTertiary },
       }}
     >
@@ -72,7 +72,7 @@ const CanvasContent: React.FC<CanvasContentProps> = ({
           display: 'flex',
           flexDirection: 'column',
           background: token.colorBgContainer,
-          border: `1px solid ${token.colorBorder}`,
+          border: `1px solid ${token.colorBorderSecondary}`,
           minHeight: '100%',
         }}
       >

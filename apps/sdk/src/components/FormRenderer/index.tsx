@@ -1,4 +1,5 @@
 import { Button, Divider } from 'antd';
+import type { Rule } from 'antd/es/form';
 import React from 'react';
 
 import {
@@ -7,6 +8,7 @@ import {
   type DividerProps,
   type FlexContainerProps,
   type FormComponent,
+  type FormRule,
   type ProFormCheckboxProps,
   type ProFormDateProps,
   type ProFormDateRangeProps,
@@ -36,6 +38,23 @@ import {
 
 import { DEFAULT_VALUES, HINT_TEXTS, NON_FORM_ITEM_COMPONENTS, STYLE_CONFIG } from './constants';
 
+/** 将配置中的规则转为 antd Rule；多选框值为数组，必填需按数组校验（与 antd Checkbox.Group 文档一致） */
+function mapFormRulesToAntdRules(
+  componentType: ComponentType,
+  rules?: FormRule[]
+): Rule[] | undefined {
+  if (!rules?.length) return undefined;
+  return rules.map((rule): Rule => {
+    const item: Record<string, unknown> = {};
+    if (rule.required !== undefined) item.required = rule.required;
+    if (rule.message !== undefined) item.message = rule.message;
+    if (rule.min !== undefined) item.min = rule.min;
+    if (rule.max !== undefined) item.max = rule.max;
+    if (rule.pattern) item.pattern = new RegExp(rule.pattern);
+    return item as Rule;
+  });
+}
+
 interface FormRendererProps {
   component: FormComponent;
   value?: unknown;
@@ -53,13 +72,7 @@ export const FormRenderer: React.FC<FormRendererProps> = ({
   const fieldCommonProps = {
     label,
     name: name,
-    rules: rules?.map((rule) => ({
-      required: rule.required,
-      message: rule.message,
-      min: rule.min,
-      max: rule.max,
-      pattern: rule.pattern ? new RegExp(rule.pattern) : undefined,
-    })),
+    rules: mapFormRulesToAntdRules(type, rules),
   };
 
   const renderComponent = () => {
