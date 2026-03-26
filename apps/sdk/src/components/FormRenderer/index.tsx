@@ -40,7 +40,7 @@ import { DEFAULT_VALUES, HINT_TEXTS, NON_FORM_ITEM_COMPONENTS, STYLE_CONFIG } fr
 
 /** 将配置中的规则转为 antd Rule；多选框值为数组，必填需按数组校验（与 antd Checkbox.Group 文档一致） */
 function mapFormRulesToAntdRules(
-  componentType: ComponentType,
+  _componentType: ComponentType,
   rules?: FormRule[]
 ): Rule[] | undefined {
   if (!rules?.length) return undefined;
