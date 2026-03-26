@@ -83,6 +83,11 @@ export const BUTTON_TEXTS = {
   ADD_OPTION: '添加选项',
 };
 
+/** 选项未填完整时点击「添加选项」的 toast 文案 */
+export const OPTION_EDITOR_MESSAGES = {
+  INCOMPLETE_BEFORE_ADD: '请先填写完整已有选项的标签和取值',
+};
+
 // 宽度预设选项（用于 select）
 export const WIDTH_PRESET_OPTIONS = [
   { label: '小', value: 'sm' },

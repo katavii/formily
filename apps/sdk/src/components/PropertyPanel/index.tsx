@@ -4,6 +4,7 @@ import {
   Form,
   Input,
   InputNumber,
+  message,
   Select,
   Switch,
   theme,
@@ -26,6 +27,7 @@ import {
   LABEL_ALIGN_OPTIONS,
   NO_REQUIRED_CONFIG_COMPONENTS,
   OPTION_CONFIGURABLE_COMPONENTS,
+  OPTION_EDITOR_MESSAGES,
   PLACEHOLDER_TEXTS,
   VALIDATION_MESSAGES,
   WIDTH_CUSTOM_VALUE,
@@ -86,8 +88,26 @@ export const PropertyPanel: React.FC = () => {
     return Array.isArray(opts) ? (opts as SelectOption[]) : [];
   };
 
+  /** 是否存在未填写的选项标签或取值（去首尾空白后为空则视为未填写） */
+  const optionsHaveIncompleteEntry = (options: SelectOption[]): boolean => {
+    return options.some((opt) => {
+      const labelOk = String(opt.label ?? '').trim() !== '';
+      const v = opt.value;
+      const valueOk =
+        v !== undefined &&
+        v !== null &&
+        !(typeof v === 'number' && Number.isNaN(v)) &&
+        !(typeof v === 'string' && v.trim() === '');
+      return !labelOk || !valueOk;
+    });
+  };
+
   const addOption = () => {
     const currentOptions = getCurrentOptions();
+    if (optionsHaveIncompleteEntry(currentOptions)) {
+      message.warning(OPTION_EDITOR_MESSAGES.INCOMPLETE_BEFORE_ADD);
+      return;
+    }
     const newOption: SelectOption = {
       label: `${DEFAULT_OPTION_TEMPLATE.labelPrefix}${currentOptions.length + 1}`,
       value: `${DEFAULT_OPTION_TEMPLATE.valuePrefix}${currentOptions.length + 1}`,
