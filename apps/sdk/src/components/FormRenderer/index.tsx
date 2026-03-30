@@ -241,6 +241,7 @@ export const FormRenderer: React.FC<FormRendererProps> = ({
             placeholder={p.placeholder}
             width={p.width}
             allowClear={p.allowClear}
+            fieldProps={{ showTime: p.showTime === true }}
             {...fieldCommonProps}
             disabled={disabled}
             style={style}
@@ -254,6 +255,7 @@ export const FormRenderer: React.FC<FormRendererProps> = ({
           <ProFormDateRangePicker
             width={p.width}
             allowClear={p.allowClear}
+            fieldProps={{ showTime: p.showTime === true }}
             {...fieldCommonProps}
             disabled={disabled}
             style={style}

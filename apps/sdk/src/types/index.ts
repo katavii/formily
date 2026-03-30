@@ -65,6 +65,7 @@ export interface ProFormDateRangeProps {
   placeholder?: [string, string];
   width?: ProFormWidth;
   allowClear?: boolean;
+  showTime?: boolean;
   [key: string]: unknown;
 }
 

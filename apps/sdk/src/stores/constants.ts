@@ -88,11 +88,13 @@ export const COMPONENT_DEFAULT_PROPS = {
     placeholder: '请选择日期',
     width: 'md',
     allowClear: true,
+    showTime: false,
   },
   [ComponentType.PRO_FORM_DATE_RANGE]: {
     placeholder: ['开始日期', '结束日期'],
     width: 'md',
     allowClear: true,
+    showTime: false,
   },
   [ComponentType.PRO_FORM_DIGIT]: {
     placeholder: '请输入数字',

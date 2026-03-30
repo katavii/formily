@@ -216,6 +216,7 @@ export const COMPONENT_CONFIGS: ComponentConfig[] = [
       placeholder: '请选择日期',
       width: 'md',
       allowClear: true,
+      showTime: false,
     },
     configSchema: [
       { key: 'placeholder', label: '占位文本', type: 'input', defaultValue: '请选择日期' },
@@ -244,6 +245,7 @@ export const COMPONENT_CONFIGS: ComponentConfig[] = [
       placeholder: ['开始日期', '结束日期'],
       width: 'md',
       allowClear: true,
+      showTime: false,
     },
     configSchema: [
       {
@@ -258,6 +260,7 @@ export const COMPONENT_CONFIGS: ComponentConfig[] = [
         ],
         defaultValue: 'md',
       },
+      { key: 'showTime', label: '显示时间', type: 'switch', defaultValue: false },
       { key: 'allowClear', label: '允许清除', type: 'switch', defaultValue: true },
     ],
   },
