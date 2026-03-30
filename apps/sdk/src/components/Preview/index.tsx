@@ -1,11 +1,13 @@
-import { Drawer, message, theme, Typography } from 'antd';
+import { Button, Drawer, message, theme, Typography } from 'antd';
 import type { Store } from 'antd/es/form/interface';
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 
 import { ProFormRenderer } from '@/components/ProFormRenderer';
 import type { FormConfig } from '@/types';
+import { mockFormValues } from '@/utils/mockFormValues';
+import { CopyOutlined } from '@ant-design/icons';
 
-import { DRAWER_CONFIG, HINT_TEXTS, MESSAGE_TEXTS, TITLE_TEXTS } from './constants';
+import { BUTTON_TEXTS, DRAWER_CONFIG, HINT_TEXTS, MESSAGE_TEXTS, TITLE_TEXTS } from './constants';
 
 const { Title, Paragraph } = Typography;
 
@@ -13,15 +15,37 @@ interface PreviewProps {
   visible: boolean;
   onClose: () => void;
   formConfig: FormConfig;
+  /** 是否在预览中填充 mock 初始值，默认 true */
+  mockData?: boolean;
 }
 
-export const Preview: React.FC<PreviewProps> = ({ visible, onClose, formConfig }) => {
+export const Preview: React.FC<PreviewProps> = ({
+  visible,
+  onClose,
+  formConfig,
+  mockData = true,
+}) => {
   const { token } = theme.useToken();
   const [formData, setFormData] = useState<Store>({});
+  const mockInitialValues = useMemo(
+    () => (mockData ? mockFormValues(formConfig) : undefined),
+    [formConfig, mockData]
+  );
 
   const handleProFormSubmit = (values: Store) => {
     message.success(MESSAGE_TEXTS.SUBMIT_SUCCESS);
     setFormData(values);
+  };
+
+  const submittedJson = useMemo(() => JSON.stringify(formData, null, 2), [formData]);
+
+  const handleCopySubmittedData = async () => {
+    try {
+      await navigator.clipboard.writeText(submittedJson);
+      message.success(MESSAGE_TEXTS.COPY_SUCCESS);
+    } catch {
+      message.error(MESSAGE_TEXTS.COPY_FAILED);
+    }
   };
 
   const smallScrollbar = {
@@ -87,7 +111,11 @@ export const Preview: React.FC<PreviewProps> = ({ visible, onClose, formConfig }
               </Typography.Text>
             </div>
           ) : (
-            <ProFormRenderer formConfig={formConfig} onFinish={handleProFormSubmit} />
+            <ProFormRenderer
+              formConfig={formConfig}
+              initialValues={mockInitialValues}
+              onFinish={handleProFormSubmit}
+            />
           )}
         </div>
 
@@ -102,16 +130,33 @@ export const Preview: React.FC<PreviewProps> = ({ visible, onClose, formConfig }
           >
             <div
               css={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: 8,
                 padding: '8px 12px',
                 borderBottom: `1px solid ${token.colorBorderSecondary}`,
-                fontSize: '11px',
-                fontWeight: 600,
-                color: token.colorTextTertiary,
-                letterSpacing: '0.06em',
-                textTransform: 'uppercase',
               }}
             >
-              {TITLE_TEXTS.SUBMITTED_DATA}
+              <span
+                css={{
+                  fontSize: '11px',
+                  fontWeight: 600,
+                  color: token.colorTextTertiary,
+                  letterSpacing: '0.06em',
+                  textTransform: 'uppercase',
+                }}
+              >
+                {TITLE_TEXTS.SUBMITTED_DATA}
+              </span>
+              <Button
+                type='link'
+                size='small'
+                icon={<CopyOutlined />}
+                onClick={handleCopySubmittedData}
+              >
+                {BUTTON_TEXTS.COPY}
+              </Button>
             </div>
             <pre
               css={{
@@ -128,7 +173,7 @@ export const Preview: React.FC<PreviewProps> = ({ visible, onClose, formConfig }
                 ...smallScrollbar,
               }}
             >
-              {JSON.stringify(formData, null, 2)}
+              {submittedJson}
             </pre>
           </div>
         )}

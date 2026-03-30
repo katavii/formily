@@ -10,6 +10,7 @@ export const DRAWER_CONFIG = {
 export const BUTTON_TEXTS = {
   SUBMIT: '提交表单',
   RESET: '重置',
+  COPY: '复制',
 };
 
 // 消息文本常量
@@ -17,6 +18,8 @@ export const MESSAGE_TEXTS = {
   SUBMIT_SUCCESS: '表单提交成功！',
   VALIDATION_ERROR: '请检查表单填写是否完整',
   FORM_RESET: '表单已重置',
+  COPY_SUCCESS: '已复制提交数据',
+  COPY_FAILED: '复制失败，请手动选择文本复制',
 };
 
 // 标题文本常量

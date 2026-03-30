@@ -15,6 +15,7 @@
     "src/types",
     "src/components",
     "src/stores",
-    "src/styles"
+    "src/styles",
+    "src/utils"
   ]
 }
