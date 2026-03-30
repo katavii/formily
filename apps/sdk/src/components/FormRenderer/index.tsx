@@ -236,12 +236,16 @@ export const FormRenderer: React.FC<FormRendererProps> = ({
 
       case ComponentType.PRO_FORM_DATE: {
         const p = props as ProFormDateProps;
+        const showTime = p.showTime === true;
         return (
           <ProFormDatePicker
             placeholder={p.placeholder}
             width={p.width}
             allowClear={p.allowClear}
-            fieldProps={{ showTime: p.showTime === true }}
+            fieldProps={{
+              showTime,
+              ...(showTime ? { format: 'YYYY-MM-DD HH:mm:ss' } : {}),
+            }}
             {...fieldCommonProps}
             disabled={disabled}
             style={style}
@@ -251,11 +255,15 @@ export const FormRenderer: React.FC<FormRendererProps> = ({
 
       case ComponentType.PRO_FORM_DATE_RANGE: {
         const p = props as ProFormDateRangeProps;
+        const showTime = p.showTime === true;
         return (
           <ProFormDateRangePicker
             width={p.width}
             allowClear={p.allowClear}
-            fieldProps={{ showTime: p.showTime === true }}
+            fieldProps={{
+              showTime,
+              ...(showTime ? { format: 'YYYY-MM-DD HH:mm:ss' } : {}),
+            }}
             {...fieldCommonProps}
             disabled={disabled}
             style={style}
