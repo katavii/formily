@@ -5,7 +5,7 @@ import svgr from 'vite-plugin-svgr';
 import react from '@vitejs/plugin-react';
 
 const sdkRoot = path.resolve(__dirname, '../sdk');
-const sdkLibEntry = path.resolve(sdkRoot, 'src/index.tsx');
+const sdkLibEntry = path.resolve(sdkRoot, 'src/index.ts');
 
 /** 仅本地预览：@ykd/formily 始终指向 SDK 源码，支持 HMR */
 export default defineConfig({

@@ -1,8 +1,8 @@
 import { Button, Drawer, message, theme, Typography } from 'antd';
 import type { Store } from 'antd/es/form/interface';
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 
-import { ProFormRenderer } from '@/components/ProFormRenderer';
+import { ProFormRenderer, type ProFormInstance } from '@/components/ProFormRenderer';
 import type { FormConfig } from '@/types';
 import { mockFormValues } from '@/utils/mockFormValues';
 import { CopyOutlined } from '@ant-design/icons';
@@ -26,11 +26,21 @@ export const Preview: React.FC<PreviewProps> = ({
   mockData = true,
 }) => {
   const { token } = theme.useToken();
+  const formRef = useRef<ProFormInstance>(null);
   const [formData, setFormData] = useState<Store>({});
   const mockInitialValues = useMemo(
     () => (mockData ? mockFormValues(formConfig) : undefined),
     [formConfig, mockData]
   );
+
+  useEffect(() => {
+    if (!visible || formConfig.components.length === 0 || !mockData) return;
+    const timer = window.setTimeout(() => {
+      const values = formRef.current?.getFieldsValue();
+      setFormData(values);
+    }, 500);
+    return () => window.clearTimeout(timer);
+  }, [visible, formConfig.components.length, mockInitialValues, mockData]);
 
   const handleProFormSubmit = (values: Store) => {
     message.success(MESSAGE_TEXTS.SUBMIT_SUCCESS);
@@ -112,6 +122,7 @@ export const Preview: React.FC<PreviewProps> = ({
             </div>
           ) : (
             <ProFormRenderer
+              ref={formRef}
               formConfig={formConfig}
               initialValues={mockInitialValues}
               onFinish={handleProFormSubmit}
