@@ -26,9 +26,10 @@ const MOCK_DATE = '2025-06-15';
 const MOCK_RANGE_START = '2025-06-01';
 const MOCK_RANGE_END = '2025-06-30';
 
-function lastNameSegment(name: string | string[]): string {
+function lastNameSegment(name: string | string[] | undefined | null): string {
+  if (name === undefined || name === null) return 'field';
   if (Array.isArray(name)) return String(name[name.length - 1] ?? 'field');
-  const parts = name.split('.');
+  const parts = String(name).split('.');
   return parts[parts.length - 1] ?? 'field';
 }
 
@@ -103,9 +104,15 @@ function isProFormField(type: ComponentType): boolean {
 }
 
 /** 将 name 转为路径：点分隔字符串拆成多段，与 FormComponent 注释一致 */
-export function formFieldNameToPath(name: string | string[]): string[] {
-  if (Array.isArray(name)) return name.map(String);
-  return name.includes('.') ? name.split('.') : [name];
+export function formFieldNameToPath(name: string | string[] | undefined | null): string[] {
+  if (name === undefined || name === null) return [];
+  if (Array.isArray(name)) {
+    const parts = name.map(String).filter((s) => s.length > 0);
+    return parts.length > 0 ? parts : [];
+  }
+  const s = String(name).trim();
+  if (s.length === 0) return [];
+  return s.includes('.') ? s.split('.') : [s];
 }
 
 function setByPath(target: Record<string, unknown>, path: string[], value: unknown): void {
@@ -132,8 +139,10 @@ function collectInitialValues(components: FormComponent[], bucket: Record<string
     }
 
     if (type === ComponentType.PRO_FORM_LIST) {
-      const p = component.props as ProFormListProps;
       const path = formFieldNameToPath(component.name);
+      if (path.length === 0) continue;
+
+      const p = component.props as ProFormListProps;
       const rowCount = Math.max(p.min ?? 1, 1);
       const rows: Record<string, unknown>[] = [];
       for (let i = 0; i < rowCount; i++) {
@@ -146,7 +155,9 @@ function collectInitialValues(components: FormComponent[], bucket: Record<string
     }
 
     if (isProFormField(type)) {
-      setByPath(bucket, formFieldNameToPath(component.name), mockValueForField(component));
+      const path = formFieldNameToPath(component.name);
+      if (path.length === 0) continue;
+      setByPath(bucket, path, mockValueForField(component));
     }
   }
 }

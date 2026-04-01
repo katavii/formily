@@ -37,10 +37,38 @@ import {
 const { TextArea } = Input;
 const { Text: TypographyText } = Typography;
 
+/** 将 name 转为属性面板里可编辑的字符串（数组用点连接） */
+function getFieldNameDisplay(name: string | string[] | undefined): string {
+  if (!name) return '';
+  return Array.isArray(name) ? name.join('.') : name;
+}
+
+/**
+ * 失焦时写入 store：点分隔转为路径数组，与 ProForm name 一致。
+ * 输入过程中不能对含 `.` 的字符串做 split（否则 `foo.` 会变成 `['foo']`，点号无法键入）。
+ */
+function parseFieldNameInput(value: string): string | string[] | undefined {
+  if (!value.includes('.')) {
+    return value || undefined;
+  }
+  const parts = value
+    .split('.')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  return parts.length > 0 ? parts : undefined;
+}
+
 export const PropertyPanel: React.FC = () => {
   const { token } = theme.useToken();
   const { selectedComponent, updateComponent, formConfig, setFormConfig } = useFormStore();
   const [form] = Form.useForm();
+
+  const nameFromStore = selectedComponent ? getFieldNameDisplay(selectedComponent.name) : '';
+  const [fieldNameDraft, setFieldNameDraft] = React.useState(nameFromStore);
+
+  React.useEffect(() => {
+    setFieldNameDraft(nameFromStore);
+  }, [selectedComponent?.id, nameFromStore]);
 
   const getComponentConfig = (type: ComponentType) => {
     return componentConfigs.find((config) => config.type === type);
@@ -48,23 +76,14 @@ export const PropertyPanel: React.FC = () => {
 
   const handleBasicChange = (field: string, value: unknown) => {
     if (selectedComponent) {
-      // 字段名称：点分隔格式如 asset.service.fee-table 转为 ["asset","service","fee-table"]
-      if (field === 'name' && typeof value === 'string') {
-        value = value.includes('.')
-          ? value
-              .split('.')
-              .map((s) => s.trim())
-              .filter(Boolean)
-          : value || undefined;
-      }
       updateComponent(selectedComponent.id, { [field]: value });
     }
   };
 
-  /** 将 name 转为 Input 可显示的字符串（数组用点连接） */
-  const getDisplayName = (name: string | string[] | undefined): string => {
-    if (!name) return '';
-    return Array.isArray(name) ? name.join('.') : name;
+  const commitFieldNameFromDraft = () => {
+    if (!selectedComponent) return;
+    const parsed = parseFieldNameInput(fieldNameDraft);
+    updateComponent(selectedComponent.id, { name: parsed ?? '' });
   };
 
   const handlePropsChange = (field: string, value: unknown) => {
@@ -579,8 +598,9 @@ export const PropertyPanel: React.FC = () => {
               </Form.Item>
               <Form.Item label={FORM_FIELD_LABELS.FIELD_NAME}>
                 <Input
-                  value={getDisplayName(selectedComponent.name)}
-                  onChange={(e) => handleBasicChange('name', e.target.value)}
+                  value={fieldNameDraft}
+                  onChange={(e) => setFieldNameDraft(e.target.value)}
+                  onBlur={commitFieldNameFromDraft}
                   placeholder={PLACEHOLDER_TEXTS.FIELD_NAME}
                 />
               </Form.Item>
