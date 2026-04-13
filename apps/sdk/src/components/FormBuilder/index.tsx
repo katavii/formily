@@ -122,7 +122,7 @@ export const FormBuilder: React.FC<FormBuilderProps> = ({ onSave, formConfig: fo
                   borderLeft: `1px solid ${token.colorBorderSecondary}`,
                 }}
               >
-                v1.0
+                v0.2.3
               </span>
             </div>
 
