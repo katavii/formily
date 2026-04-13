@@ -15,13 +15,19 @@ import React from 'react';
 import { COMPONENT_CONFIGS as componentConfigs } from '@/components/ComponentLibrary/constants';
 import { useFormStore } from '@/stores/formStore';
 import { antdCls } from '@/theme';
-import { ComponentType, type ConfigField, type SelectOption } from '@/types';
+import {
+  ComponentType,
+  type ConfigField,
+  type ProFormSwitchProps,
+  type SelectOption,
+} from '@/types';
 import { DeleteOutlined, PlusOutlined } from '@ant-design/icons';
 
 import {
   BUTTON_TEXTS,
   COMPONENT_SIZE_OPTIONS,
   DEFAULT_OPTION_TEMPLATE,
+  DEFAULT_VALUE_OPTION_COMPONENTS,
   FORM_FIELD_LABELS,
   FORM_LAYOUT_OPTIONS,
   LABEL_ALIGN_OPTIONS,
@@ -94,12 +100,18 @@ export const PropertyPanel: React.FC = () => {
     }
   };
 
-  const handleOptionsChange = (options: { label: string; value: string | number }[]) => {
-    if (selectedComponent) {
-      updateComponent(selectedComponent.id, {
-        props: { ...selectedComponent.props, options },
-      });
-    }
+  const handleOptionsChange = (options: SelectOption[]) => {
+    if (!selectedComponent) return;
+    const allowed = new Set(options.map((o) => o.value));
+    const curInit = (selectedComponent.props as { initialValue?: string | number }).initialValue;
+    const stripDefault = curInit !== undefined && !allowed.has(curInit);
+    updateComponent(selectedComponent.id, {
+      props: {
+        ...selectedComponent.props,
+        options,
+        ...(stripDefault ? { initialValue: undefined } : {}),
+      },
+    });
   };
 
   const getCurrentOptions = (): SelectOption[] => {
@@ -534,6 +546,12 @@ export const PropertyPanel: React.FC = () => {
   }
 
   const componentConfig = getComponentConfig(selectedComponent.type);
+  const switchInitialForDefault =
+    selectedComponent.type === ComponentType.PRO_FORM_SWITCH
+      ? (selectedComponent.props as ProFormSwitchProps).initialValue
+      : undefined;
+  const switchDefaultSelectValue =
+    switchInitialForDefault === true ? 'on' : switchInitialForDefault === false ? 'off' : undefined;
 
   return (
     <div css={panelCss}>
@@ -616,6 +634,26 @@ export const PropertyPanel: React.FC = () => {
                   {renderConfigField(field)}
                 </Form.Item>
               ))}
+              {selectedComponent.type === ComponentType.PRO_FORM_SWITCH && (
+                <Form.Item label={FORM_FIELD_LABELS.DEFAULT_VALUE}>
+                  <Select
+                    allowClear
+                    placeholder={PLACEHOLDER_TEXTS.DEFAULT_VALUE_PLACEHOLDER}
+                    value={switchDefaultSelectValue}
+                    onChange={(v) => {
+                      if (v === undefined || v === null) {
+                        handlePropsChange('initialValue', undefined);
+                      } else {
+                        handlePropsChange('initialValue', v === 'on');
+                      }
+                    }}
+                    style={{ width: '100%' }}
+                  >
+                    <Select.Option value='off'>关闭</Select.Option>
+                    <Select.Option value='on'>开启</Select.Option>
+                  </Select>
+                </Form.Item>
+              )}
             </>
           )}
 
@@ -624,6 +662,29 @@ export const PropertyPanel: React.FC = () => {
             <>
               <div css={{ ...sectionLabelCss, marginTop: '8px' }}>选项</div>
               {renderOptionsEditor()}
+              {DEFAULT_VALUE_OPTION_COMPONENTS.includes(selectedComponent.type) && (
+                <Form.Item
+                  label={FORM_FIELD_LABELS.DEFAULT_VALUE}
+                  style={{ marginBottom: 0, marginTop: 10 }}
+                >
+                  <Select
+                    allowClear
+                    placeholder={PLACEHOLDER_TEXTS.DEFAULT_VALUE_PLACEHOLDER}
+                    value={
+                      (selectedComponent.props as { initialValue?: string | number }).initialValue
+                    }
+                    onChange={(v) => handlePropsChange('initialValue', v)}
+                    disabled={getCurrentOptions().length === 0}
+                    style={{ width: '100%' }}
+                  >
+                    {getCurrentOptions().map((opt) => (
+                      <Select.Option key={String(opt.value)} value={opt.value}>
+                        {opt.label}
+                      </Select.Option>
+                    ))}
+                  </Select>
+                </Form.Item>
+              )}
             </>
           )}
 

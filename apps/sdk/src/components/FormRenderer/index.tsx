@@ -194,6 +194,7 @@ export const FormRenderer: React.FC<FormRendererProps> = ({
             width={p.width}
             allowClear={p.allowClear}
             {...fieldCommonProps}
+            {...(p.initialValue !== undefined ? { initialValue: p.initialValue } : {})}
             disabled={disabled}
             style={style}
             options={p.options?.map((option) => ({
@@ -209,6 +210,7 @@ export const FormRenderer: React.FC<FormRendererProps> = ({
         return (
           <ProFormRadio.Group
             {...fieldCommonProps}
+            {...(p.initialValue !== undefined ? { initialValue: p.initialValue } : {})}
             disabled={disabled}
             style={style}
             options={p.options?.map((option) => ({
@@ -295,6 +297,7 @@ export const FormRenderer: React.FC<FormRendererProps> = ({
               unCheckedChildren: p.unCheckedChildren,
             }}
             {...fieldCommonProps}
+            {...(p.initialValue !== undefined ? { initialValue: p.initialValue } : {})}
             disabled={disabled}
             style={style}
           />

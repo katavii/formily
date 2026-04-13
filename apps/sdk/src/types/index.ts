@@ -40,11 +40,15 @@ export interface ProFormSelectProps {
   width?: ProFormWidth;
   allowClear?: boolean;
   options?: SelectOption[];
+  /** 表单项初始值，须与某一项 option.value 一致 */
+  initialValue?: string | number;
   [key: string]: unknown;
 }
 
 export interface ProFormRadioProps {
   options?: SelectOption[];
+  /** 表单项初始值，须与某一项 option.value 一致 */
+  initialValue?: string | number;
   [key: string]: unknown;
 }
 
@@ -82,6 +86,8 @@ export interface ProFormDigitProps {
 export interface ProFormSwitchProps {
   checkedChildren?: string;
   unCheckedChildren?: string;
+  /** 表单项初始开关状态；未设置时由表单/预览逻辑决定默认展示 */
+  initialValue?: boolean;
   [key: string]: unknown;
 }
 

@@ -11,6 +11,7 @@ import {
   type ProFormListProps,
   type ProFormRadioProps,
   type ProFormSelectProps,
+  type ProFormSwitchProps,
 } from '@/types';
 
 /** 不产生表单字段、仅容器或展示的组件 */
@@ -44,12 +45,22 @@ function mockValueForField(component: FormComponent): unknown {
     case ComponentType.PRO_FORM_TEXTAREA:
       return `Mock 多行文本\n${label || key}\n（示例内容）`;
     case ComponentType.PRO_FORM_SELECT: {
-      const opts = (props as ProFormSelectProps).options;
+      const p = props as ProFormSelectProps;
+      const opts = p.options;
+      const configured = p.initialValue;
+      if (configured !== undefined && opts?.some((o) => o.value === configured)) {
+        return configured;
+      }
       if (opts?.length) return opts[0]!.value;
       return `mock_select_${key}`;
     }
     case ComponentType.PRO_FORM_RADIO: {
-      const opts = (props as ProFormRadioProps).options;
+      const p = props as ProFormRadioProps;
+      const opts = p.options;
+      const configured = p.initialValue;
+      if (configured !== undefined && opts?.some((o) => o.value === configured)) {
+        return configured;
+      }
       if (opts?.length) return opts[0]!.value;
       return `mock_radio_${key}`;
     }
@@ -82,8 +93,11 @@ function mockValueForField(component: FormComponent): unknown {
       if (p.max !== null) return p.max;
       return 99;
     }
-    case ComponentType.PRO_FORM_SWITCH:
+    case ComponentType.PRO_FORM_SWITCH: {
+      const p = props as ProFormSwitchProps;
+      if (p.initialValue !== undefined) return p.initialValue;
       return true;
+    }
     default:
       return `mock_${key}`;
   }

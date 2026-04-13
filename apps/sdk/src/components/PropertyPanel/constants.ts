@@ -38,6 +38,7 @@ export const FORM_FIELD_LABELS = {
   FIELD_NAME: '字段名称',
   GROUP_TITLE: '组合标题',
   OPTIONS_CONFIG: '选项配置',
+  DEFAULT_VALUE: '默认值',
   VALIDATION_RULES: '验证规则',
   REQUIRED: '必填',
   OPTION_LABEL: '选项标签',
@@ -51,6 +52,7 @@ export const PLACEHOLDER_TEXTS = {
   COMPONENT_LABEL: '请输入组件标签',
   FIELD_NAME: '请输入字段名称',
   SELECT_PLACEHOLDER: '请选择',
+  DEFAULT_VALUE_PLACEHOLDER: '不设置',
   OPTION_LABEL: '选项标签',
   OPTION_VALUE: '选项值',
 };
@@ -60,6 +62,12 @@ export const OPTION_CONFIGURABLE_COMPONENTS = [
   ComponentType.PRO_FORM_SELECT,
   ComponentType.PRO_FORM_RADIO,
   ComponentType.PRO_FORM_CHECKBOX,
+];
+
+/** 支持配置选项默认值（单选）的组件 */
+export const DEFAULT_VALUE_OPTION_COMPONENTS = [
+  ComponentType.PRO_FORM_SELECT,
+  ComponentType.PRO_FORM_RADIO,
 ];
 
 // 不显示必填配置的组件类型常量（如组合、布局容器、开关等）
