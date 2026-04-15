@@ -83,11 +83,6 @@ export const globalStyles = css`
     box-sizing: border-box;
   }
 
-  /* ProFormList action 与 Form item 下边距保持一致（类名随 antd prefixCls 变化） */
-  .${ANTD_PREFIX_CLS}-pro-form-list-action {
-    margin-block-end: 0 !important;
-  }
-
   /* ProForm 分组标题下边距 */
   .${ANTD_PREFIX_CLS}-pro-form-group-title {
     margin-block-end: ${THEME_TOKENS.paddingXS}px !important;

@@ -1,6 +1,6 @@
 import { Button, Card, Divider } from 'antd';
 import type { Rule } from 'antd/es/form';
-import React from 'react';
+import React, { type ReactElement } from 'react';
 
 import {
   ComponentType,
@@ -346,7 +346,13 @@ export const FormRenderer: React.FC<FormRendererProps> = ({
                 <Card
                   size='small'
                   title={`第 ${index + 1} 项`}
-                  extra={action}
+                  extra={React.cloneElement(action as ReactElement, {
+                    style: {
+                      height: 'auto',
+                      lineHeight: 1,
+                      margin: 0,
+                    },
+                  })}
                   style={{ marginBottom: 12, ...style }}
                   bodyStyle={{ padding: 12 }}
                 >
