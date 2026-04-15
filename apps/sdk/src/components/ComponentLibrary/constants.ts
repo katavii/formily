@@ -328,10 +328,21 @@ export const COMPONENT_CONFIGS: ComponentConfig[] = [
     defaultProps: {
       name: 'list',
       label: '列表项',
+      displayMode: 'ghost',
       alwaysShowItemLabel: true,
       creatorButtonProps: { creatorButtonText: '新增一行' },
     },
     configSchema: [
+      {
+        key: 'displayMode',
+        label: '展示方式',
+        type: 'select',
+        options: [
+          { label: 'Ghost', value: 'ghost' },
+          { label: '卡片', value: 'card' },
+        ],
+        defaultValue: 'ghost',
+      },
       { key: 'alwaysShowItemLabel', label: '始终显示项标签', type: 'switch', defaultValue: true },
       { key: 'creatorButtonText', label: '新增按钮文案', type: 'input', defaultValue: '新增一行' },
       { key: 'min', label: '最少行数', type: 'number' },

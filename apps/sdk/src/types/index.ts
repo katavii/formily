@@ -100,6 +100,7 @@ export interface ProFormGroupProps {
 export interface ProFormListProps {
   name?: string;
   label?: string;
+  displayMode?: 'ghost' | 'card';
   alwaysShowItemLabel?: boolean;
   creatorButtonText?: string;
   creatorButtonProps?: {

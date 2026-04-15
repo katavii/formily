@@ -1,4 +1,4 @@
-import { Button, Divider } from 'antd';
+import { Button, Card, Divider } from 'antd';
 import type { Rule } from 'antd/es/form';
 import React from 'react';
 
@@ -341,6 +341,31 @@ export const FormRenderer: React.FC<FormRendererProps> = ({
             name={name}
             label={label}
             alwaysShowItemLabel={p.alwaysShowItemLabel ?? true}
+            itemRender={({ listDom, action }, { index }) =>
+              p.displayMode === 'card' ? (
+                <Card
+                  size='small'
+                  title={`第 ${index + 1} 项`}
+                  extra={action}
+                  style={{ marginBottom: 12, ...style }}
+                  bodyStyle={{ padding: 12 }}
+                >
+                  {listDom}
+                </Card>
+              ) : (
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'flex-start',
+                    justifyContent: 'space-between',
+                    gap: 12,
+                  }}
+                >
+                  {listDom}
+                  {action}
+                </div>
+              )
+            }
             creatorButtonProps={{
               creatorButtonText:
                 p.creatorButtonText ?? p.creatorButtonProps?.creatorButtonText ?? '新增一行',
@@ -348,7 +373,7 @@ export const FormRenderer: React.FC<FormRendererProps> = ({
             }}
             min={p.min}
             max={p.max}
-            style={style}
+            style={p.displayMode === 'card' ? undefined : style}
           >
             {(meta) =>
               component.children && component.children.length > 0 ? (

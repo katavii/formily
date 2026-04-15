@@ -113,6 +113,7 @@ export const COMPONENT_DEFAULT_PROPS = {
   [ComponentType.PRO_FORM_LIST]: {
     name: 'list',
     label: '列表项',
+    displayMode: 'ghost',
     alwaysShowItemLabel: true,
     creatorButtonProps: { creatorButtonText: '新增一行' },
   },
