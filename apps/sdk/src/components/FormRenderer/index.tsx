@@ -368,7 +368,9 @@ export const FormRenderer: React.FC<FormRendererProps> = ({
                   }}
                 >
                   {listDom}
-                  {action}
+                  {React.cloneElement(action as ReactElement, {
+                    style: { alignItems: 'center' },
+                  })}
                 </div>
               )
             }
